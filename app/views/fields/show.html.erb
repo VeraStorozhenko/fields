@@ -1,0 +1,37 @@
+<% content_for :head do %>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+    defer
+  ></script>
+<% end %>
+
+<section class="page-header">
+  <h1><%= @field.name %></h1>
+</section>
+
+<section class="card">
+  <p><strong>Area:</strong> <%= @field.area %></p>
+  <p><strong>Shape (GeoJSON):</strong></p>
+  <pre class="code-block"><%= JSON.pretty_generate(RGeo::GeoJSON.encode(@field.shape)) %></pre>
+</section>
+
+<div
+  class="fields-map"
+  data-controller="fields-map"
+  data-fields-map-geojson-value="<%= @field_geojson.to_json %>"
+  data-fields-map-multiple-value="false"
+></div>
+
+<div class="action-bar">
+  <%= link_to "Edit", edit_field_path(@field), class: "button button-primary" %>
+  <%= link_to "Delete", field_path(@field), class: "button button-danger", data: { turbo_method: :delete, turbo_confirm: "Delete this field?" } %>
+  <%= link_to "Back", fields_path, class: "button button-secondary" %>
+</div>
