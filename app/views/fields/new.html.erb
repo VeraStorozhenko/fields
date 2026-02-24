@@ -1,0 +1,34 @@
+<% content_for :head do %>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css"
+  >
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+    defer
+  ></script>
+  <script
+    src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"
+    defer
+  ></script>
+<% end %>
+
+<section class="page-header">
+  <h1>New Field</h1>
+</section>
+
+<section class="card">
+  <%= render "form", field: @field %>
+</section>
+
+<div class="action-bar">
+  <%= link_to "Back", fields_path, class: "button button-secondary" %>
+</div>

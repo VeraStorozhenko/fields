@@ -1,0 +1,20 @@
+#!/bin/bash -e
+
+# If running the rails server then create or migrate existing database
+if [ "$1" == "./bin/rails" ] && [ "$2" == "server" ]; then
+  max_attempts=30
+  attempt=1
+
+  until ./bin/rails db:prepare; do
+    if [ "$attempt" -ge "$max_attempts" ]; then
+      echo "Database is still unavailable after ${max_attempts} attempts."
+      exit 1
+    fi
+
+    echo "Database is not ready yet (attempt ${attempt}/${max_attempts}), retrying in 2s..."
+    attempt=$((attempt + 1))
+    sleep 2
+  done
+fi
+
+exec "${@}"
