@@ -1,0 +1,30 @@
+<section class="page-header">
+  <h1><%= @field.name %></h1>
+</section>
+
+<section class="card">
+  <p><strong>Area:</strong> <%= format_field_area(@field.area) %></p>
+  <p><strong>Center:</strong> <%= @field.center_lat %>, <%= @field.center_lng %></p>
+  <% if @field.bbox.present? %>
+    <p>
+      <strong>BBox:</strong>
+      <%= @field.bbox["min_lng"] %>, <%= @field.bbox["min_lat"] %>,
+      <%= @field.bbox["max_lng"] %>, <%= @field.bbox["max_lat"] %>
+    </p>
+  <% end %>
+  <p><strong>Shape (GeoJSON):</strong></p>
+  <pre class="code-block"><%= JSON.pretty_generate(RGeo::GeoJSON.encode(@field.shape)) %></pre>
+</section>
+
+<div
+  class="fields-map"
+  data-controller="fields-map"
+  data-fields-map-geojson-value="<%= @field_geojson.to_json %>"
+  data-fields-map-multiple-value="false"
+></div>
+
+<div class="action-bar">
+  <%= link_to "Edit", edit_field_path(@field), class: "button button-primary" %>
+  <%= link_to "Delete", field_path(@field), class: "button button-danger", data: { turbo_method: :delete, turbo_confirm: "Delete this field?" } %>
+  <%= link_to "Back", fields_path, class: "button button-secondary" %>
+</div>

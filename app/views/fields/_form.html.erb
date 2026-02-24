@@ -1,0 +1,42 @@
+<%
+  initial_geometry = field.shape.present? ? RGeo::GeoJSON.encode(field.shape).as_json : nil
+  initial_shape_value = initial_geometry.present? ? initial_geometry.to_json : field.shape_before_type_cast.to_s
+%>
+
+<%= form_with(model: field) do |form| %>
+  <% if field.errors.any? %>
+    <div class="form-errors">
+      <h2><%= pluralize(field.errors.count, "error") %> prohibited this field from being saved:</h2>
+      <ul>
+        <% field.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: "input-field" %>
+  </div>
+
+  <div
+    data-controller="fields-editor"
+    data-fields-editor-geojson-value="<%= initial_geometry&.to_json || "{}" %>"
+  >
+    <div class="form-group">
+      <label>Field shape editor</label>
+      <p class="text-muted">Draw a polygon on the map. The GeoJSON below will update automatically.</p>
+      <div class="fields-map fields-map-editor" data-fields-editor-target="map"></div>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :shape, "Shape (GeoJSON)" %>
+      <%= form.text_area :shape, value: initial_shape_value, rows: 10, cols: 80, class: "input-field input-area", data: { fields_editor_target: "textarea" } %>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <%= form.submit class: "button button-primary" %>
+  </div>
+<% end %>
